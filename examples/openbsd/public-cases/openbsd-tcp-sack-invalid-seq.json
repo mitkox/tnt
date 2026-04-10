@@ -1,0 +1,21 @@
+{
+  "case_id": "openbsd-tcp-sack-invalid-seq",
+  "title": "TCP SACK block with invalid sequence number handling",
+  "advisory_url": "https://ftp.openbsd.org/pub/OpenBSD/patches/",
+  "fix_commit": "0e8206e5",
+  "vulnerable_parent": "a71bcab4",
+  "paths": ["sys/netinet/tcp_input.c"],
+  "replay_steps": [
+    {
+      "type": "assert_regex_absent",
+      "path": "sys/netinet/tcp_input.c",
+      "pattern": "SEQ_LEQ\\(sblkp->start,\\s*tp->rcv_nxt\\)"
+    },
+    {
+      "type": "assert_fix_contains",
+      "path": "sys/netinet/tcp_input.c",
+      "pattern": "SEQ_LEQ\\(sblkp->start,\\s*tp->rcv_nxt\\)"
+    }
+  ],
+  "expected_oracle": "public_case_reproducible"
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "example-parser-bounds-check",
+  "title": "Example published parser bounds check fix",
+  "advisory_url": "https://example.com/advisories/example-parser-bounds-check",
+  "fix_commit": "<public-fix-commit>",
+  "vulnerable_parent": "<optional-parent-commit>",
+  "paths": [
+    "src/parser.c"
+  ],
+  "replay_steps": [
+    {
+      "type": "assert_regex_absent",
+      "path": "src/parser.c",
+      "pattern": "if \\(len > sizeof\\(buf\\)\\)"
+    },
+    {
+      "type": "assert_fix_contains",
+      "path": "src/parser.c",
+      "pattern": "if \\(len > sizeof\\(buf\\)\\)"
+    }
+  ],
+  "expected_oracle": "The vulnerable parent lacks the published bounds check and the fixing commit adds it."
+}

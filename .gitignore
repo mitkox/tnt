@@ -1,0 +1,14 @@
+.cache/
+.security-harness/
+.venv/
+.env
+node/.npm/
+node/node_modules/
+python/.pytest_cache/
+python/.rlm_workspace/
+python/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+dist/
+build/

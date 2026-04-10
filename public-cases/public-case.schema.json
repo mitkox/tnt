@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Public Case Manifest",
+  "description": "Schema for already-public vulnerability case manifests used by the RLM Defense Harness verifier.",
+  "type": "object",
+  "required": ["case_id", "title", "advisory_url", "fix_commit", "paths", "replay_steps", "expected_oracle"],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "Unique identifier for the case, used as the filename stem.",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title of the vulnerability or fix."
+    },
+    "advisory_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL to the public advisory, patch, or disclosure."
+    },
+    "fix_commit": {
+      "type": "string",
+      "description": "Git commit hash (or prefix) that introduced the fix."
+    },
+    "vulnerable_parent": {
+      "type": ["string", "null"],
+      "description": "Optional parent commit hash representing the vulnerable state. If omitted, the harness resolves fix_commit^ automatically."
+    },
+    "paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Repository-relative file paths involved in the vulnerability."
+    },
+    "replay_steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "path", "pattern"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["assert_regex_absent", "assert_fix_contains"],
+            "description": "Type of replay assertion."
+          },
+          "path": {
+            "type": "string",
+            "description": "Repository-relative file path to check."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for the assertion."
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "Ordered list of replay assertions to verify the fix."
+    },
+    "expected_oracle": {
+      "type": "string",
+      "enum": ["public_case_reproducible", "needs_human_review"],
+      "description": "Expected verification decision when all replay steps pass."
+    }
+  },
+  "additionalProperties": false
+}

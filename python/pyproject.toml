@@ -1,0 +1,34 @@
+[project]
+name = "rlm-defense-harness"
+version = "0.1.0"
+description = "Defensive Pi + RLM security harness for generic software repositories"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = [
+  "rlms",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+security-harness = "security_harness.cli:main"
+
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.sources]
+rlms = { git = "https://github.com/alexzhang13/rlm" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
